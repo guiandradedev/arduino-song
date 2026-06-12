@@ -26,7 +26,7 @@ int ledB1 = 14, ledG1 = 15, ledR1 = 16, ledB2 = 17, ledG2 = 18, ledR2 = 19;
 
 // Instancia o LCD e o Buzzer de forma separada
 LcdHardware lcdHardware(pin_RS, pin_EN, pin_d4, pin_d5, pin_d6, pin_d7);
-BuzzerHardware buzzerHardware(buzzerPin);
+BuzzerHardware buzzerHardware(buzzerPin, ledB1, ledG1, ledR1, ledB2, ledG2, ledR2);
 
 // Instancia as músicas
 Golden golden(lcdHardware, buzzerHardware);

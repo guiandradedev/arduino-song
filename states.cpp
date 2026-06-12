@@ -36,6 +36,9 @@ void States::play() {
     }
 
     if (currentState == State::STARTUP) {
+        if (_buzzer) {
+            _buzzer->turnOffLeds();
+        }
         showStartupScreen();
         if (currentState == State::STARTUP) {
             currentState = State::GOLDEN;
@@ -53,6 +56,9 @@ void States::play() {
     else if (currentState == State::MESSAGE) {
         if (_lcd) {
             _lcd->displayText("Te amo sasa!    ", "Sempre golden <3");
+        }
+        if (_buzzer) {
+            _buzzer->turnOffLeds();
         }
     }
     else if (currentState == State::KEYBOARDCAT) {
